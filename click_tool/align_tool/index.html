@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Manual correspondences tool</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    .wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 100vh;
+    }
+
+    .pane {
+      position: relative;
+      border-right: 1px solid #ccc;
+    }
+    .pane:last-child {
+      border-right: none;
+    }
+
+    .toolbar {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      right: 5px;
+      background: #f4f4f4;
+      border: 1px solid #ccc;
+      padding: 6px;
+      z-index: 10;
+    }
+
+    .row {
+      margin-bottom: 6px;
+    }
+
+    button {
+      padding: 4px 8px;
+      margin-right: 4px;
+      margin-bottom: 4px;
+      border: 1px solid #666;
+      background: #eaeaea;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ddd;
+    }
+
+    .status {
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .small {
+      font-size: 11px;
+      color: #444;
+    }
+
+    #photoCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #000;
+    }
+
+    #threeWrap {
+      width: 100%;
+      height: 100%;
+      background: #000;
+    }
+
+    .list {
+      max-height: 180px;
+      overflow-y: auto;
+      border: 1px solid #ccc;
+      padding: 4px;
+      font-size: 12px;
+      background: #fff;
+    }
+
+    .pair {
+      border-bottom: 1px solid #ddd;
+      padding: 2px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- PHOTO PANE -->
+    <div class="pane">
+      <div class="toolbar">
+        <div class="row">
+          <button id="btnLoadPhoto">Load Photo</button>
+          <button id="btnLoadDepth">Load Depth</button>
+          <button id="btnLoadK">Load K.json</button>
+          <button id="btnClearPairs">Clear Pairs</button>
+        </div>
+
+        <div class="row">
+          <button id="btnModePair">Pair Mode: ON</button>
+          <button id="btnSolve">Solve</button>
+          <button id="btnExport">Export</button>
+        </div>
+
+        <div class="status" id="photoStatus">Photo: not loaded</div>
+        <div class="status" id="depthStatus">Depth: not loaded</div>
+        <div class="status" id="kStatus">K: not loaded</div>
+
+        <div class="small">
+          X=(u−cx)Z/fx, Y=(v−cy)Z/fy, Z=depth
+        </div>
+      </div>
+
+      <canvas id="photoCanvas"></canvas>
+    </div>
+
+    <!-- THREE PANE -->
+    <div class="pane">
+      <div class="toolbar">
+        <div class="row">
+          <button id="btnLoadGLB">Load GLB</button>
+          <button id="btnResetView">Reset View</button>
+          <button id="btnDeleteLast">Delete Last</button>
+        </div>
+
+        <div class="status" id="glbStatus">GLB: not loaded</div>
+        <div class="status" id="pairStatus">Pairs: 0</div>
+        <div class="status" id="solveStatus">Solve: not run</div>
+
+        <div class="list" id="pairsList"></div>
+      </div>
+
+      <div id="threeWrap"></div>
+    </div>
+
+  </div>
+
+<!-- Dependencies (GLOBAL, order matters) -->
+<!-- Dependencies (order matters) -->
+<script src="/align_static/vendor/svd-js.min.js"></script>
+<script src="/align_static/vendor/three.min.js"></script>
+<script src="/align_static/vendor/OrbitControls.js"></script>
+<script src="/align_static/vendor/GLTFLoader.js"></script>
+
+<!-- App -->
+<script src="/align_static/app.js"></script>
+</body>
+</html>

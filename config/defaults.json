@@ -1,0 +1,38 @@
+{
+  "device": "auto",
+  "paths": {
+    "runs_root": "Runs"
+  },
+  "sam": {
+    "checkpoint": "models/sam/sam_vit_h_4b8939.pth",
+    "model_type": "vit_h"
+  },
+  "inpaint": {
+    "backend": "gemini",
+    "gemini_api_key_env": "GEMINI_API_KEY"
+  },
+  "review_ui": {
+    "enabled": true,
+    "url": "http://127.0.0.1:8000",
+    "ui_sessions_root": "Runs/ui_sessions",
+    "click_script": "object_removal/segmentation_scripts/click_mask_and_label.py"
+  },
+  "comfy": {
+    "workflow_json": "comfy/workflows/Inpaint2.json",
+    "url": "http://127.0.0.1:8188",
+    "image_node_id": "13",
+    "mask_node_id": "11",
+    "output_dir": "comfy/output"
+  },
+  "meshy": {
+    "enabled": false,
+    "base_url": "https://api.meshy.ai",
+    "format": "glb",
+    "enable_pbr": true,
+    "poll_interval": 10.0,
+    "timeout": 3600,
+    "out_dir_name": "meshy"
+  }
+}
+
+

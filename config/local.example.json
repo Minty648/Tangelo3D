@@ -1,0 +1,103 @@
+{
+  "device": "cuda",
+
+  "paths": {
+    "runs_root": "Runs"
+  },
+
+  "meshy": {
+    "enabled": true,
+    "api_key": "your_meshy_key_here"
+  },
+
+  "blender": {
+  "exe": "C:/Program Files/Blender Foundation/Blender 3.5/blender.exe"
+},
+
+  "blender_pipeline": {
+    "enabled": true,
+    "script": "object_placement/full_blender_pipeline_metric.py",
+    "num_views": 36,
+    "depthpro_device": "cuda",
+    "depthpro_fp16": true,
+    "sim3_thresh_m": 0.08,
+    "sim3_iters": 5000
+  },
+
+  "depthpro": {
+  "root": "DepthPro-Windows-GPU",
+  "checkpoint": "checkpoints/depth_pro.pt"
+},
+
+"placement": {
+  "enabled": true,
+  "script": "object_placement/blender/place_object_from_pose_packet.py",
+  "postprocess_script": "blender/upright_flatten_selected.py",
+  "collection": "PlacedObjects",
+  "mesh_base_scale": 1.0,
+  "scale_mult": 1.0,
+  "prefer": "sim3",
+  "reuse_camera": true,
+  "set_intrinsics": true,
+  "force_camera_identity": true,
+  "render_each": false,
+  "postprocess_max_dim": 0.35,
+  "postprocess_bottom_band_frac": 0.02,
+  "postprocess_twist_deg": 0.0,
+  "postprocess_target_max_dim": 0.13,
+  "postprocess_rescale_only_if_smaller": true
+},
+
+  "empty_room": {
+    "enabled": true,
+    "model": "gemini-3-pro-image-preview",
+    "api_key_env": "GEMINI_API_KEY",
+    "extra": ""
+  },
+
+  "align": {
+    "hfov_fallback": 60.0,
+    "axis_mode": "blender_to_gltf_rxp90"
+  },
+
+  "marble_room": {
+    "enabled": true,
+    "api_key_env": "WLT_API_KEY",
+    "api_key": "your_marble_key_here",
+    "model": "Marble 0.1-plus",
+    "text_prompt": "An empty indoor room.",
+    "is_pano": false,
+
+    "mesh_base_scale": 1.0,
+    "scale_mult": 1.0,
+    "prefer": "sim3",
+    "set_intrinsics": false,
+
+    "backwall_percentile": 98.0,
+    "backwall_margin_m": 0.02,
+    "backwall_axis": "-Z",
+
+    "room_parent_name": "MarbleRoom__placed",
+    "room_geom_name": "decimated_mesh",  
+
+    "floor_side": "min",
+    "floor_band": 0.08,
+    "floor_quantile": 0.98,
+    "floor_margin": 0.05,
+    "allow_down": false,
+    "debug_floor_snap": true,
+
+    "floor_guide_name": "Guide_Floor",
+    "object_down_axis": "0,0,-1",
+    "debug_align_to_floor_guide": true
+  },
+  
+
+  "drop": {
+    "anchors": "Room",
+    "passes": 12,
+    "margin": 0.0005,
+    "promote_to_anchors": true,
+    "debug": false
+  }
+}

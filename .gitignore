@@ -221,3 +221,32 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local config + secrets
+config/local.json
+.env
+
+# Model weights 
+models/
+
+# Runs/output
+Runs/
+runs/
+outputs/
+logs/
+DepthPro-Windows-GPU/
+checkpoints/
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Generated room placement results
+room_placement/results/
+
+# Blender backup files
+*.blend1
+*.blend2
